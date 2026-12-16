@@ -1,49 +1,63 @@
-# Starlight Starter Kit: Basics
+# docs.flock.space
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+Documentation for **Flock Station**, a [Space Station 14](https://github.com/space-wizards/space-station-14)
+fork. Published at <https://docs.flock.space/>.
 
-```
-pnpm create astro@latest -- --template starlight
-```
+This site is a mirror of the parts of the [Space Wizards Development
+Wiki](https://docs.spacestation14.com/) that Flock Station maintains itself, plus anything that only
+makes sense for the fork. Upstream is still the reference for engine, tooling and general development
+topics.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Development
 
-## 🚀 Project Structure
+The project is a [Starlight](https://starlight.astro.build/) site built with [Astro](https://astro.build/).
+Node 24 and pnpm are required; the pinned pnpm version lives in `packageManager`.
 
-Inside of your Astro + Starlight project, you'll see the following folders and files:
-
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+```sh
+pnpm install
+pnpm dev        # local dev server at http://localhost:4321
+pnpm build      # static output in dist/
+pnpm preview    # preview the production build
+pnpm check      # astro check: types, content schema and internal links
+pnpm lint       # eslint (includes prettier for code, css and mdx)
+pnpm lint:fix   # apply the fixable lint/format changes
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+CI runs `lint`, `check` and `build` on every pull request.
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+## Writing docs
 
-Static assets, like favicons, can be placed in the `public/` directory.
+The docs content is written in Brazilian Portuguese (`pt-BR`) following standard language norms (ABNT) and
+the Starlight UI is localized through the root `pt-BR` locale in `astro.config.mjs`. Code
+identifiers, keywords and API names stay in English (for now).
 
-## 🧞 Commands
+Pages are Markdown or MDX files in `src/content/docs/`, and the route comes from the file path.
 
-All commands are run from the root of the project, from a terminal:
+### MD Page Example
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+```md
+---
+title: Events
+description: Always use entity system methods and by-ref struct events.
+---
 
-## 👀 Want to learn more?
+Body text. Do not add a `# Heading` — the title is rendered as the page heading.
+```
 
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+New pages must also be added to the `sidebar` array in [`astro.config.mjs`](astro.config.mjs),
+otherwise they are not reachable from the navigation. Code samples are written by hand rather than
+run through Prettier, because several pages deliberately show malformed YAML or badly formatted C#.
+
+## Deployment
+
+Pushes to `main` run the workflow in `.github/workflows/deploy.yml`, which builds the site and
+publishes it to GitHub Pages. The custom domain is configured in the repository's Pages settings, so
+the tracked `CNAME` file at the repository root is managed by GitHub — do not move or edit it by
+hand.
+
+## Attribution
+
+Conventions ported from the Space Wizards documentation repository
+([space-wizards/docs](https://github.com/space-wizards/docs)) are licensed under the [Mozilla Public
+License 2.0](https://www.mozilla.org/en-US/MPL/2.0/) and were originally written by Space Wizards
+contributors.

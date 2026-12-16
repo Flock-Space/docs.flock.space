@@ -1,27 +1,85 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
-import starlight from '@astrojs/starlight';
+import react from '@astrojs/react'
+import starlight from '@astrojs/starlight'
+import tailwindcss from '@tailwindcss/vite'
+
+import { defineConfig, fontProviders } from 'astro/config'
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://docs.flock.space',
-	integrations: [
-		starlight({
-			title: 'My Docs',
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
-			sidebar: [
-				{
-					label: 'Guides',
-					items: [
-						// Each item here is one entry in the navigation menu.
-						{ label: 'Example Guide', slug: 'guides/example' },
-					],
-				},
-				{
-					label: 'Reference',
-					items: [{ autogenerate: { directory: 'reference' } }],
-				},
-			],
-		}),
-	],
-});
+  site: 'https://docs.flock.space',
+
+  fonts: [
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Inter',
+      cssVariable: '--font-inter',
+      fallbacks: ['-apple-system', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Roboto Mono',
+      cssVariable: '--font-mono',
+      fallbacks: [
+        'SFMono-Regular',
+        'Menlo',
+        'Monaco',
+        'Consolas',
+        'Liberation Mono',
+        'Courier New',
+        'monospace',
+      ],
+    },
+  ],
+
+  integrations: [
+    react(),
+    starlight({
+      title: 'Flock Station',
+      description:
+        'Documentação do Flock Station, um fork de Space Station 14: convenções de código, diretrizes de pull request e organização da base de código.',
+      customCss: ['./src/styles/globals.css'],
+      locales: {
+        root: { label: 'Português (Brasil)', lang: 'pt-BR' },
+      },
+      editLink: {
+        baseUrl: 'https://github.com/Flock-Space/docs.flock.space/edit/main/',
+      },
+      social: [
+        {
+          icon: 'github',
+          label: 'GitHub',
+          href: 'https://github.com/Flock-Space/docs.flock.space',
+        },
+      ],
+      sidebar: [
+        {
+          label: 'Desenvolvimento Geral',
+          items: [
+            {
+              label: 'Informações da Base de Código',
+              items: [
+                {
+                  label: 'Convenções',
+                  slug: 'general-development/codebase-info/conventions',
+                },
+                {
+                  label: 'Diretrizes de Pull Request',
+                  slug: 'general-development/codebase-info/pull-request-guidelines',
+                },
+                {
+                  label: 'Organização da Base de Código',
+                  slug: 'general-development/codebase-info/codebase-organization',
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    }),
+  ],
+
+  vite: {
+    plugins: [tailwindcss()],
+  },
+})

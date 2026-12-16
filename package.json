@@ -2,16 +2,64 @@
   "name": "docs.flock.space",
   "type": "module",
   "version": "0.0.1",
+  "packageManager": "pnpm@12.4.1",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "check": "astro check",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "lint": "pnpm eslint .",
+    "lint:fix": "pnpm eslint . --fix"
   },
   "dependencies": {
+    "@ark-ui/react": "^5.40.3",
+    "@astrojs/react": "^7.1.10",
     "@astrojs/starlight": "^0.43.3",
+    "@internationalized/date": "^3.12.4",
+    "@tailwindcss/typography": "github:tailwindcss/typography",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "astro": "^7.3.6",
-    "sharp": "^0.35.3"
+    "clsx": "^2.1.1",
+    "es-toolkit": "^1.54.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "schema-dts": "^2.1.0",
+    "sharp": "^0.35.3",
+    "tailwind-merge": "^3.7.3",
+    "tailwind-variants": "^4.1.0",
+    "tailwindcss": "^4.3.5",
+    "tailwindcss-animate": "^1.0.7",
+    "ts-pattern": "^5.9.2",
+    "type-fest": "^6.0.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@e18e/eslint-plugin": "^0.8.1",
+    "@eslint-react/eslint-plugin": "^5.30.9",
+    "@eslint/config-helpers": "^0.7.0",
+    "@eslint/css": "^2.0.1",
+    "@eslint/eslintrc": "^3.3.7",
+    "@eslint/js": "^10.0.1",
+    "@eslint/json": "^2.1.2",
+    "@eslint/markdown": "^9.0.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-import-x": "^4.20.1",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-unicorn-x": "^3.2.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0"
   }
 }

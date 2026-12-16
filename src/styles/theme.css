@@ -1,0 +1,4 @@
+/* Design tokens. Fonts are declared in `astro.config.mjs` and exposed as CSS variables. */
+@theme {
+  --font-sans: var(--font-inter);
+}

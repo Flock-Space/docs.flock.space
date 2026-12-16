@@ -1,40 +1,41 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: Documentação
+description: Documentação do Flock Station, um fork de Space Station 14.
+template: splash
 hero:
-  tagline: Congrats on setting up a new Starlight project!
-  image:
-    file: ../../assets/houston.webp
+  title: Documentação do Flock Station
+  tagline: Documentação do Flock Station — um fork de Space Station 14.
   actions:
-    - text: Example Guide
-      link: /guides/example/
+    - text: Convenções
+      link: /general-development/codebase-info/conventions/
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
+    - text: Wiki upstream
+      link: https://docs.spacestation14.com/
       icon: external
       variant: minimal
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-## Next steps
+## Informações da base de código
 
 <CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
+	<Card title="Convenções" icon="pencil">
+		As convenções de código que a base de código espera, das regras gerais de
+		programação a [YAML e
+		protótipos](/general-development/codebase-info/conventions/).
 	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
+	<Card title="Diretrizes de pull request" icon="git-branch">
+		Como preparar, enviar e revisar um [pull
+		request](/general-development/codebase-info/pull-request-guidelines/), incluindo as
+		regras de changelog.
 	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
+	<Card title="Organização da base de código" icon="seti:folder">
+		Como projetos, código de jogo e recursos estão
+		[organizados](/general-development/codebase-info/codebase-organization/).
 	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
+	<Card title="Wiki upstream" icon="external">
+		O Flock Station é um fork, então tudo o que não está coberto aqui fica na
+		[wiki da Space Wizards](https://docs.spacestation14.com/).
 	</Card>
 </CardGrid>
